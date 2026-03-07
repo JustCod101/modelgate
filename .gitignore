@@ -5,6 +5,7 @@
 Thumbs.db
 *.log
 logs/
+.claude/
 
 # ==============================
 # IDEs and Editors
