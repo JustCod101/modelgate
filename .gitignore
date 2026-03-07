@@ -1,0 +1,51 @@
+# ==============================
+# System Files
+# ==============================
+.DS_Store
+Thumbs.db
+*.log
+logs/
+
+# ==============================
+# IDEs and Editors
+# ==============================
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.swp
+
+# ==============================
+# Backend: Java / Spring Boot / Maven
+# ==============================
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/maven-wrapper.jar
+
+# ==============================
+# Frontend: Node.js / React / Vite
+# ==============================
+node_modules/
+dist/
+dist-ssr/
+.eslintcache
+
+# Environment variables (keep secrets out of source control)
+.env.local
+.env.*.local
+
+# npm / yarn / pnpm logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==============================
+# Docker / Local Data
+# ==============================
+pg_data/
