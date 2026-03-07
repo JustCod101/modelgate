@@ -1,5 +1,7 @@
 package com.modelgate.server.common;
 
+import lombok.Data;
+
 import java.time.Instant;
 import java.util.List;
 
@@ -9,6 +11,7 @@ import java.util.List;
  * 由 AuthGatewayFilter 从 Redis / DB 加载后注入到 ServerWebExchange 属性中，
  * 后续过滤器通过 exchange.getAttribute("X-Tenant-Context") 获取。
  */
+@Data
 public class TenantContext {
 
     public static final String ATTRIBUTE_KEY = "X-Tenant-Context";
@@ -44,37 +47,4 @@ public class TenantContext {
         }
         return allowedModels.contains(model);
     }
-
-    public Long getTenantId() { return tenantId; }
-    public void setTenantId(Long tenantId) { this.tenantId = tenantId; }
-
-    public String getTenantName() { return tenantName; }
-    public void setTenantName(String tenantName) { this.tenantName = tenantName; }
-
-    public String getTenantStatus() { return tenantStatus; }
-    public void setTenantStatus(String tenantStatus) { this.tenantStatus = tenantStatus; }
-
-    public Long getApiKeyId() { return apiKeyId; }
-    public void setApiKeyId(Long apiKeyId) { this.apiKeyId = apiKeyId; }
-
-    public String getKeyStatus() { return keyStatus; }
-    public void setKeyStatus(String keyStatus) { this.keyStatus = keyStatus; }
-
-    public Instant getExpiresAt() { return expiresAt; }
-    public void setExpiresAt(Instant expiresAt) { this.expiresAt = expiresAt; }
-
-    public List<String> getPermissions() { return permissions; }
-    public void setPermissions(List<String> permissions) { this.permissions = permissions; }
-
-    public List<String> getAllowedModels() { return allowedModels; }
-    public void setAllowedModels(List<String> allowedModels) { this.allowedModels = allowedModels; }
-
-    public Integer getRateLimitRpm() { return rateLimitRpm; }
-    public void setRateLimitRpm(Integer rateLimitRpm) { this.rateLimitRpm = rateLimitRpm; }
-
-    public Integer getRateLimitTpm() { return rateLimitTpm; }
-    public void setRateLimitTpm(Integer rateLimitTpm) { this.rateLimitTpm = rateLimitTpm; }
-
-    public Integer getKeyRateLimitRpm() { return keyRateLimitRpm; }
-    public void setKeyRateLimitRpm(Integer keyRateLimitRpm) { this.keyRateLimitRpm = keyRateLimitRpm; }
 }

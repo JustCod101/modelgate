@@ -1,5 +1,6 @@
 package com.modelgate.server.domain.entity;
 
+import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
@@ -8,6 +9,7 @@ import java.time.Instant;
 /**
  * 告警事件记录
  */
+@Data
 @Table("alert_event")
 public class AlertEvent {
 
@@ -15,19 +17,12 @@ public class AlertEvent {
     private Long id;
 
     private Long ruleId;
-
     /** 告警级别：INFO / WARNING / CRITICAL */
     private String severity;
-
     private String message;
-
     /** 上下文信息 JSON */
     private String context;
-
     /** 是否已确认 */
     private Boolean acknowledged;
-
     private Instant createdAt;
-
-    // TODO: getter/setter 或引入 Lombok
 }

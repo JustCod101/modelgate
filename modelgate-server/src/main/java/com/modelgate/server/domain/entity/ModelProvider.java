@@ -1,5 +1,6 @@
 package com.modelgate.server.domain.entity;
 
+import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
@@ -8,6 +9,7 @@ import java.time.Instant;
 /**
  * 模型提供商实体 — OpenAI / 通义千问 / 文心一言 / vLLM / Ollama
  */
+@Data
 @Table("model_provider")
 public class ModelProvider {
 
@@ -41,6 +43,4 @@ public class ModelProvider {
     private Instant createdAt;
 
     private Instant updatedAt;
-
-    // TODO: getter/setter 或引入 Lombok
 }

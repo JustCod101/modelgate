@@ -1,5 +1,7 @@
 package com.modelgate.server.domain.entity;
 
+import lombok.Builder;
+import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
@@ -8,6 +10,8 @@ import java.time.Instant;
 /**
  * 请求日志实体 — 记录每次模型调用的详细信息（按月分区表）
  */
+@Data
+@Builder
 @Table("request_log")
 public class RequestLog {
 
@@ -60,7 +64,4 @@ public class RequestLog {
     private Boolean isStream;
 
     private Instant createdAt;
-
-    // TODO: getter/setter 或引入 Lombok
-    // TODO: Builder 模式便于在 MeteringService 中构建
 }

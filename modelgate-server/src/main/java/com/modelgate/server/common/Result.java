@@ -1,8 +1,11 @@
 package com.modelgate.server.common;
 
+import lombok.Data;
+
 /**
  * 统一响应包装类
  */
+@Data
 public class Result<T> {
 
     private int code;
@@ -23,6 +26,4 @@ public class Result<T> {
         r.message = message;
         return r;
     }
-
-    // TODO: getter/setter
 }

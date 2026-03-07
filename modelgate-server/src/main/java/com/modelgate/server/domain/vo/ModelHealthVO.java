@@ -1,8 +1,11 @@
 package com.modelgate.server.domain.vo;
 
+import lombok.Data;
+
 /**
  * 模型健康状态 VO
  */
+@Data
 public class ModelHealthVO {
 
     private Long modelId;
@@ -15,6 +18,4 @@ public class ModelHealthVO {
     private String circuitBreakerState;
     /** 连续失败次数 */
     private Integer consecutiveFailures;
-
-    // TODO: getter/setter
 }
