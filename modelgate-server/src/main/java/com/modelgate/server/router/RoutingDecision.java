@@ -35,5 +35,21 @@ public class RoutingDecision {
         this.strategy = strategy;
     }
 
-    // TODO: getter/setter
+    public ModelConfig getModel() { return model; }
+    public void setModel(ModelConfig model) { this.model = model; }
+
+    public Long getRuleId() { return ruleId; }
+    public void setRuleId(Long ruleId) { this.ruleId = ruleId; }
+
+    public String getStrategy() { return strategy; }
+    public void setStrategy(String strategy) { this.strategy = strategy; }
+
+    public Long getTenantId() { return tenantId; }
+    public void setTenantId(Long tenantId) { this.tenantId = tenantId; }
+
+    public Long getApiKeyId() { return apiKeyId; }
+    public void setApiKeyId(Long apiKeyId) { this.apiKeyId = apiKeyId; }
+
+    public boolean isFallback() { return fallback; }
+    public void setFallback(boolean fallback) { this.fallback = fallback; }
 }

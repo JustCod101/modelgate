@@ -41,5 +41,30 @@ public class RoutingRule {
 
     private Instant createdAt;
 
-    // TODO: getter/setter 或引入 Lombok
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public String getRuleType() { return ruleType; }
+    public void setRuleType(String ruleType) { this.ruleType = ruleType; }
+
+    public String getMatchCondition() { return matchCondition; }
+    public void setMatchCondition(String matchCondition) { this.matchCondition = matchCondition; }
+
+    public String getRouteConfig() { return routeConfig; }
+    public void setRouteConfig(String routeConfig) { this.routeConfig = routeConfig; }
+
+    public Integer getPriority() { return priority; }
+    public void setPriority(Integer priority) { this.priority = priority; }
+
+    public Boolean getEnabled() { return enabled; }
+    public void setEnabled(Boolean enabled) { this.enabled = enabled; }
+
+    public Instant getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 }
