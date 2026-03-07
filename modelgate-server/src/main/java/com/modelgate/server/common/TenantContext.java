@@ -15,6 +15,7 @@ public class TenantContext {
 
     private Long tenantId;
     private String tenantName;
+    private String tenantStatus;
     private Long apiKeyId;
     private String keyStatus;
     private Instant expiresAt;
@@ -31,11 +32,49 @@ public class TenantContext {
     /** 单 Key 的 RPM 限制 */
     private Integer keyRateLimitRpm;
 
-    /** 判断是否允许调用指定模型 */
+    /**
+     * 判断是否允许调用指定模型
+     *
+     * @param model 请求的模型名
+     * @return allowedModels 为 null 或空列表时不限制；否则检查白名单
+     */
     public boolean isModelAllowed(String model) {
-        // TODO: 实现模型白名单校验，allowedModels 为 null 表示不限制
-        return true;
+        if (allowedModels == null || allowedModels.isEmpty()) {
+            return true;
+        }
+        return allowedModels.contains(model);
     }
 
-    // TODO: getter/setter
+    public Long getTenantId() { return tenantId; }
+    public void setTenantId(Long tenantId) { this.tenantId = tenantId; }
+
+    public String getTenantName() { return tenantName; }
+    public void setTenantName(String tenantName) { this.tenantName = tenantName; }
+
+    public String getTenantStatus() { return tenantStatus; }
+    public void setTenantStatus(String tenantStatus) { this.tenantStatus = tenantStatus; }
+
+    public Long getApiKeyId() { return apiKeyId; }
+    public void setApiKeyId(Long apiKeyId) { this.apiKeyId = apiKeyId; }
+
+    public String getKeyStatus() { return keyStatus; }
+    public void setKeyStatus(String keyStatus) { this.keyStatus = keyStatus; }
+
+    public Instant getExpiresAt() { return expiresAt; }
+    public void setExpiresAt(Instant expiresAt) { this.expiresAt = expiresAt; }
+
+    public List<String> getPermissions() { return permissions; }
+    public void setPermissions(List<String> permissions) { this.permissions = permissions; }
+
+    public List<String> getAllowedModels() { return allowedModels; }
+    public void setAllowedModels(List<String> allowedModels) { this.allowedModels = allowedModels; }
+
+    public Integer getRateLimitRpm() { return rateLimitRpm; }
+    public void setRateLimitRpm(Integer rateLimitRpm) { this.rateLimitRpm = rateLimitRpm; }
+
+    public Integer getRateLimitTpm() { return rateLimitTpm; }
+    public void setRateLimitTpm(Integer rateLimitTpm) { this.rateLimitTpm = rateLimitTpm; }
+
+    public Integer getKeyRateLimitRpm() { return keyRateLimitRpm; }
+    public void setKeyRateLimitRpm(Integer keyRateLimitRpm) { this.keyRateLimitRpm = keyRateLimitRpm; }
 }

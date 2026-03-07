@@ -1,9 +1,15 @@
 package com.modelgate.server.common;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+
 /**
  * 加解密工具类
  */
 public final class CryptoUtils {
+
+    private static final char[] HEX_CHARS = "0123456789abcdef".toCharArray();
 
     private CryptoUtils() {}
 
@@ -11,8 +17,23 @@ public final class CryptoUtils {
      * SHA-256 哈希 — 用于 API Key 存储
      */
     public static String sha256(String input) {
-        // TODO: 实现 SHA-256 哈希
-        throw new UnsupportedOperationException("TODO");
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(input.getBytes(StandardCharsets.UTF_8));
+            return bytesToHex(hash);
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException("SHA-256 算法不可用", e);
+        }
+    }
+
+    private static String bytesToHex(byte[] bytes) {
+        char[] hex = new char[bytes.length * 2];
+        for (int i = 0; i < bytes.length; i++) {
+            int v = bytes[i] & 0xFF;
+            hex[i * 2] = HEX_CHARS[v >>> 4];
+            hex[i * 2 + 1] = HEX_CHARS[v & 0x0F];
+        }
+        return new String(hex);
     }
 
     /**
