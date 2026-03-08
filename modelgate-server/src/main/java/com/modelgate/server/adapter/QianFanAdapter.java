@@ -3,6 +3,7 @@ package com.modelgate.server.adapter;
 import com.modelgate.server.domain.dto.ChatCompletionRequest;
 import com.modelgate.server.domain.dto.ChatCompletionResponse;
 import com.modelgate.server.domain.entity.ModelConfig;
+import com.modelgate.server.domain.entity.ModelProvider;
 import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Component;
 
@@ -24,13 +25,13 @@ public class QianFanAdapter implements ModelAdapter {
     }
 
     @Override
-    public String getEndpoint(ModelConfig model) {
+    public String getChatEndpoint(ModelProvider provider, ModelConfig model) {
         // TODO: 拼接千帆 API 端点（含 access_token）
         return null;
     }
 
     @Override
-    public void setHeaders(HttpHeaders headers, ModelConfig model) {
+    public void setHeaders(HttpHeaders headers, ModelProvider provider, ModelConfig model) {
         // TODO: 设置千帆请求头
     }
 
