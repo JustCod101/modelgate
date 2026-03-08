@@ -1,0 +1,25 @@
+# ============================================================
+# Prometheus 配置 — ModelGate 监控
+# ============================================================
+
+global:
+  scrape_interval: 15s        # 默认抓取间隔
+  evaluation_interval: 15s    # 规则评估间隔
+  scrape_timeout: 10s
+
+scrape_configs:
+
+  # ---- Prometheus 自身 ----
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # ---- ModelGate Server ----
+  - job_name: "modelgate"
+    metrics_path: /actuator/prometheus
+    scrape_interval: 10s
+    static_configs:
+      - targets: ["modelgate:8080"]
+        labels:
+          application: "modelgate-server"
+          environment: "docker"
