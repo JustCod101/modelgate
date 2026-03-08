@@ -2,9 +2,11 @@ package com.modelgate.server.controller;
 
 import com.modelgate.server.common.Result;
 import com.modelgate.server.domain.vo.ModelHealthVO;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.modelgate.server.repository.ModelConfigRepository;
+import com.modelgate.server.repository.ModelProviderRepository;
+import com.modelgate.server.service.CircuitBreakerService;
+import com.modelgate.server.service.ModelHealthService;
+import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
@@ -18,18 +20,66 @@ import java.util.List;
 @RequestMapping("/admin/health")
 public class HealthController {
 
-    // TODO: 注入 ModelHealthService
-    // TODO: 注入 CircuitBreakerService
-    // TODO: 注入 ModelConfigRepository
+    private final ModelHealthService healthService;
+    private final CircuitBreakerService circuitBreakerService;
+    private final ModelConfigRepository modelConfigRepository;
+    private final ModelProviderRepository providerRepository;
+
+    public HealthController(ModelHealthService healthService,
+                            CircuitBreakerService circuitBreakerService,
+                            ModelConfigRepository modelConfigRepository,
+                            ModelProviderRepository providerRepository) {
+        this.healthService = healthService;
+        this.circuitBreakerService = circuitBreakerService;
+        this.modelConfigRepository = modelConfigRepository;
+        this.providerRepository = providerRepository;
+    }
 
     /**
-     * 查询所有模型的健康状态
+     * 查询所有活跃模型的健康状态
      */
     @GetMapping
     public Mono<Result<List<ModelHealthVO>>> getAllModelHealth() {
-        // TODO: 查询所有活跃模型
-        // TODO: 逐个查询健康状态和熔断器状态
-        // TODO: 组装 ModelHealthVO 列表返回
-        return Mono.just(Result.ok(List.of()));
+        return modelConfigRepository.findAllActive()
+                .flatMap(model ->
+                        healthService.isHealthy(model.getId())
+                                .flatMap(healthy ->
+                                        providerRepository.findById(model.getProviderId())
+                                                .map(provider -> {
+                                                    ModelHealthVO vo = new ModelHealthVO();
+                                                    vo.setModelId(model.getId());
+                                                    vo.setModelName(model.getModelName());
+                                                    vo.setProviderName(provider.getDisplayName());
+                                                    vo.setHealthy(healthy);
+                                                    vo.setCircuitBreakerState(
+                                                            circuitBreakerService.getState(model.getId()));
+                                                    return vo;
+                                                })
+                                                .defaultIfEmpty(buildVO(model.getId(), model.getModelName(),
+                                                        "未知", healthy))
+                                )
+                )
+                .collectList()
+                .map(Result::ok);
+    }
+
+    /**
+     * 重置指定模型的熔断器
+     */
+    @PostMapping("/{modelId}/reset-circuit-breaker")
+    public Mono<Result<String>> resetCircuitBreaker(@PathVariable Long modelId) {
+        circuitBreakerService.reset(modelId);
+        return Mono.just(Result.ok("熔断器已重置"));
+    }
+
+    private ModelHealthVO buildVO(Long modelId, String modelName,
+                                   String providerName, boolean healthy) {
+        ModelHealthVO vo = new ModelHealthVO();
+        vo.setModelId(modelId);
+        vo.setModelName(modelName);
+        vo.setProviderName(providerName);
+        vo.setHealthy(healthy);
+        vo.setCircuitBreakerState(circuitBreakerService.getState(modelId));
+        return vo;
     }
 }

@@ -14,5 +14,9 @@ public interface RoutingRuleRepository extends ReactiveCrudRepository<RoutingRul
     @Query("SELECT * FROM routing_rule WHERE enabled = true ORDER BY priority ASC")
     Flux<RoutingRule> findAllEnabledOrderByPriority();
 
-    // TODO: 按 rule_type 查询
+    /** 按优先级排序查询全部规则 */
+    Flux<RoutingRule> findAllByOrderByPriorityAsc();
+
+    /** 按规则类型查询 */
+    Flux<RoutingRule> findByRuleType(String ruleType);
 }
